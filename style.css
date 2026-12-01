@@ -5,6 +5,7 @@
   --muted: #7a7a7a;
   --primary: #00a388;
   --secondary: #dc3522;
+  --sep: #dc3522;
   --link: #4285f4;
   --rule: #e4e4e8;
 }
@@ -69,7 +70,7 @@ h1, h2, h3, .site-title {
 }
 
 /* Header and navigation */
-.site-header { border-bottom: 1px solid var(--rule); }
+.site-header { border-bottom: 1px solid var(--sep); }
 .site-header .wrap {
   display: flex;
   flex-wrap: wrap;
@@ -84,14 +85,14 @@ h1, h2, h3, .site-title {
 nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 nav a { color: var(--muted); font-size: 0.95rem; }
 nav a:hover { color: var(--primary); text-decoration: none; }
-nav a[aria-current="page"] { color: var(--primary); font-weight: 500; }
+nav a[aria-current="page"] { color: var(--secondary); font-weight: 500; }
 
 /* Content */
-main { padding-top: 2.5rem; padding-bottom: 3rem; }
+main.wrap { padding-top: 3rem; padding-bottom: 3rem; }
 
 h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 0.25rem; color: var(--heading); }
-h2 { font-size: 1.45rem; margin: 2.5rem 0 0.5rem; color: var(--heading); }
-h2::after { content: ""; display: block; width: 2.5rem; height: 3px; margin-top: 0.3rem; background: var(--primary); }
+h2 { font-size: 1.45rem; margin: 2.5rem 0 0.5rem; color: var(--primary); }
+h2::after { content: ""; display: block; width: 2.5rem; height: 3px; margin-top: 0.3rem; background: var(--sep); }
 h3 { font-size: 1rem; margin: 1.75rem 0 0.4rem; color: var(--primary); }
 h1 + .subtitle { margin: 0 0 1.5rem; color: var(--muted); font-size: 1.15rem; }
 
@@ -130,7 +131,7 @@ ul.plain li { margin: 0.9rem 0; }
 
 /* Footer */
 .site-footer {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--sep);
   color: var(--muted);
   font-size: 0.9rem;
 }
