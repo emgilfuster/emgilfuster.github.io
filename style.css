@@ -136,3 +136,22 @@ ul.plain li { margin: 0.9rem 0; }
 }
 .site-footer .wrap { padding-top: 1rem; padding-bottom: 2rem; }
 .site-footer p { margin: 0.2rem 0; }
+
+/* Misc entries (write-ups, game pages) */
+main img { max-width: 100%; height: auto; }
+.crumb { margin: 0 0 1rem; font-size: 0.92rem; }
+.post-meta { color: var(--muted); margin: 0 0 1.5rem; }
+.post-figure { margin: 1.5rem 0; }
+.post-figure img { display: block; border-radius: 6px; }
+.post-figure figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+pre {
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 3px solid var(--primary); color: var(--muted); }
+ul.entries .num { margin-left: 0.5rem; }

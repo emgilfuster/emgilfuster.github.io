@@ -1,0 +1,76 @@
+<!--
+  TEMPLATE for a Misc entry (write-up, game page, anything). This file is NOT published,
+  because it lives in _drafts/. To start a new entry:
+
+    1. mkdir -p misc/<slug>            (slug: lowercase, hyphens, e.g. pendrive-racing-writeup)
+    2. cp _drafts/post-template.html misc/<slug>/index.html
+    3. Edit the title, date, text. Delete this comment. Put images in misc/<slug>/img/.
+    4. Preview: python3 -m http.server 8000, then open http://localhost:8000/misc/<slug>/
+    5. The entry goes live when you commit and push it. Until the Misc page is released
+       (see README.md), nothing links to it, but the address still works if someone knows it.
+       To keep a work-in-progress private, leave it in _drafts/ until it is ready.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Title of the entry · Elies Gil-Fuster</title>
+  <meta name="description" content="One sentence describing the entry.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="/">eliesgilfuster.eu</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/cv">CV</a>
+      <a href="/publications">Publications</a>
+      <a href="/talks">Talks</a>
+      <a href="/service">Service</a>
+      <a href="/misc/" aria-current="page">Misc</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="/misc/">&larr; Misc</a></p>
+
+  <h1>Title of the entry</h1>
+  <p class="post-meta">Month YYYY</p>
+
+  <p>Opening paragraph: what this is and why it exists.</p>
+
+  <h2>A section</h2>
+  <p>Text with a <a href="https://example.com">link</a>. For a game that lives in its own
+  repository, link to it with its repository name, for example <a href="/pendrive-racing/">/pendrive-racing/</a>.</p>
+
+  <!-- Image example: put the file in misc/<slug>/img/, then uncomment.
+  <figure class="post-figure">
+    <img src="img/example.jpg" alt="Describe the image" width="900" height="600">
+    <figcaption>Optional caption.</figcaption>
+  </figure>
+  -->
+
+  <h2>Code or notes</h2>
+  <pre><code>print("Code blocks look like this.")</code></pre>
+
+  <blockquote>Quotes look like this.</blockquote>
+
+  <h2>Links</h2>
+  <ul>
+    <li><a href="/pendrive-racing/">Play the game</a></li>
+    <li><a href="https://github.com/emgilfuster/pendrive-racing">Source code</a></li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Contact: emgilfuster [at] gmail [dot] com</p>
+    <p>Last updated: Month YYYY.</p>
+  </div>
+</footer>
+</body>
+</html>

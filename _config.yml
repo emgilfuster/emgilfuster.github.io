@@ -1,0 +1,4 @@
+# Jekyll is not used to build anything here. GitHub Pages runs it by default, and its one
+# useful effect is that files and folders starting with "_" (like _drafts/) are NOT published.
+exclude:
+  - README.md
