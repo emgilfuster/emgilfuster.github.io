@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What do we mean by "strong" and "weak"
+simulation? · Elies Gil-Fuster</title>
+  <meta name="description" content="Results of an anonymous poll among
+quantum-information researchers on what they mean by strong and weak
+simulation.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+<style>
+/* Extras for the website version of the post (publication/site/index.html).
+   The website's own /style.css does fonts, colours, headings, links and the
+   column; this file only adds what the post needs and the site lacks. Every
+   rule is scoped to .poll-post, so nothing else on the site changes. Colours
+   use the site's variables, so dark mode follows the site. */
+html { scroll-behavior: smooth; }
+
+.poll-post hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+.poll-post ul ul { margin: 0.2rem 0; }
+.poll-post ol { padding-left: 1.4rem; }
+
+/* Figures: shown at the width set in the HTML (figure text = page text). */
+.poll-post figure { margin: 1.75rem 0; }
+.poll-post figure img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.poll-post figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-top: 0.5rem; }
+/* The figures are white PNGs: in dark mode, show them as white cards. */
+@media (prefers-color-scheme: dark) {
+  .poll-post figure img { background: #ffffff; padding: 0.5rem; }
+}
+
+/* Tables */
+.poll-post table {
+  border-collapse: collapse; width: 100%; margin: 1.25rem 0;
+  font-size: 0.9rem; line-height: 1.5; display: block; overflow-x: auto;
+}
+.poll-post th, .poll-post td {
+  border-bottom: 1px solid var(--rule); padding: 0.4rem 0.6rem;
+  text-align: left; vertical-align: top;
+}
+.poll-post th { color: var(--heading); font-weight: 500; }
+
+/* Table of contents */
+.poll-post .toc { border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1.2rem; margin: 1.5rem 0 2rem; }
+.poll-post .toc p { margin: 0 0 0.3rem; color: var(--heading); }
+.poll-post .toc ul { list-style: none; margin: 0; padding-left: 1.2rem; }
+.poll-post .toc > ul { padding-left: 0; }
+.poll-post .toc li { margin: 0.15rem 0; }
+
+/* Section numbers and back-to-top links */
+.poll-post .secnum { color: var(--muted); margin-right: 0.15em; }
+.poll-post .back-to-top { text-align: right; font-size: 0.85rem; margin: 0.75rem 0 0; }
+.poll-post .back-to-top a { color: var(--muted); }
+.poll-post .back-to-top a:hover { color: var(--primary); text-decoration: none; }
+</style>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="/">eliesgilfuster.eu</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/cv">CV</a>
+      <a href="/publications">Publications</a>
+      <a href="/talks">Talks</a>
+      <a href="/service">Service</a>
+      <a href="/misc/" aria-current="page">Misc</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="/misc/">&larr; Misc</a></p>
+  <article class="poll-post">
+<h1 id="top">What do we mean by “strong” and “weak” simulation?</h1>
+<p><em>Analysis of an anonymous poll among quantum-information
+researchers</em></p>
+<p>By Jose Carrasco, Elies Gil-Fuster, and Tommaso Guaita.</p>
+<p>Analysis by Claude Opus 5.5.</p>
+<p>Poll: July 2026, post: December 2026.</p>
+<hr />
+<div id="contents" class="toc">
+<p><strong>Contents</strong></p>
+<ul>
+<li><a href="#tldr-human">1 TL;DR (Human)</a></li>
+<li><a href="#motivation-human">2 Motivation (Human)</a></li>
+<li><a href="#ai-disclosure-human">3 AI disclosure (Human)</a></li>
+<li><a href="#set-up-claude">4 Set-up (Claude)</a></li>
+<li><a href="#results-claude">5 Results (Claude)</a></li>
+<li><a href="#discussion-human">6 Discussion (Human)</a></li>
+<li><a href="#appendix-a-how-we-computed-the-numbers-claude">Appendix A:
+How we computed the numbers (Claude)</a></li>
+<li><a href="#appendix-b-the-full-data-claude">Appendix B: The full data
+(Claude)</a></li>
+<li><a
+href="#appendix-c-philosophical-musings-on-ai-usage-in-this-post-human">Appendix
+C: Philosophical musings on AI usage in this post (Human)</a></li>
+<li><a href="#references-claude">References (Claude)</a></li>
+</ul>
+</div>
+<h2 id="tldr-human"><span class="secnum">1</span> TL;DR (Human)</h2>
+<p>We recently found out that we use the technical terms “strong
+simulation” and “weak simulation” in incompatible ways. As each of us
+was convinced that a community stood behind our own usage, we asked our
+peers, in an anonymous poll, how people do use the terms. 112 quantum
+researchers answered, mostly from our own networks. Of the respondents,
+66% describe sampling from computational-basis measurements as weak
+simulation, while 19% describe it as strong simulation. More in detail,
+clustering analysis shows that the sample can be divided into two
+clusters – or <em>schools of thought</em>. The first cluster (80 people,
+77%) corresponds to the sampling-is-weak school: computing outcome
+probabilities or their marginals is strong simulation, sampling from
+outcome distribution is weak simulation, a quantum computer is a weak
+simulator of itself. The second cluster (24 people, 23%) corresponds to
+the sampling-is-strong school: sampling from outcome distributions is
+strong simulation, estimating expectation values is weak simulation, a
+quantum computer is a strong simulator of itself. Community, career
+stage and expertise of the participants make no detectable difference in
+their choice of terminology, with one exception: having published or
+thought deeply about the definitions of simulation strongly correlates
+with the sampling-is-weak school.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h2 id="motivation-human"><span class="secnum">2</span> Motivation
+(Human)</h2>
+<p>As quantum researchers, part of our job is to think about the
+differences between quantum and classical computation. In this context,
+(classical) “simulation” is a key central concept, which intuitively is
+about a classical computer mimicking a quantum computer (“quantum
+simulation” also exists, but it’s about something else). This is one of
+those words which sometimes permeate from everyday English and
+eventually become precise technical terms. For the concrete case of
+classical simulation, it’s not unusual to distinguish between “strong”
+and “weak” simulation, and this is where the trouble starts.</p>
+<p>One day in early Summer 2026, we (Jose, Elies, and Tommaso) realized
+that we used these technical terms in different ways. Namely, in
+<em>completely incompatible</em> ways. The thing about precise technical
+terms is that they are supposed to be used in the same precise technical
+way by different people. We spent some time <del>shouting at</del>
+<em>discussing with</em> each other, advocating for the relative merits
+of the different choices, and hoping to talk sense into the poor life
+choices the other person was making, but to no avail. As fuel for
+shouting, relative merits notwithstanding, each of us felt backed in our
+terminology by a substantial community that, each of us believed, agreed
+with our terminology systematically and historically. It was clear
+neither of us was willing to change their views, and eventually we made
+peace with that fact. Still, there was now a looming question, <em>what
+about everyone else?!</em></p>
+<p>As the only rational course of action, we decided to set up a poll to
+ask our peers how they used these terms. The poll would be anonymous,
+semi-superficial, and it would focus on what <em>is</em>, as opposed to
+what <em>ought</em>. Further, we did our best to write the options in a
+way that would not bias the respondents in either direction.</p>
+<p>While we approached this poll as an experimental design, hence
+open-mindedly, we were organized into two teams, each representing a
+school of thought. Jose and Tommaso were avid defenders of the
+“sampling-is-weak” camp, whereas Elies declared allegiance to the
+“sampling-is-strong” school. Within the first camp, Tommaso emphasized
+the importance of marginals a bit more than Jose.</p>
+<p>We set ourselves other mundane goals besides eternal glory. First, we
+wanted to find out whether there are mostly two schools of thought, or
+more. Next, we wanted to test for correlations between membership to a
+school of thought and other identity markers, like publication venues,
+seniority, and experience working on different notions of
+simulation.</p>
+<p>Since this poll was semi-superficial by construction, we did no
+amount of policing regarding honesty. We didn’t even request for an
+honor code pledge. We just took for granted that people who spent 5
+minutes of their lives on this (and 5 days of fights over lunch with
+their colleagues) would assume the distributed responsibility necessary
+for the results to be somewhat significant. Eventually we got more than
+100 responses, and you cannot imagine how happy that made us. Thank you
+everyone for investing your time and mental sanity into our silly little
+poll!</p>
+<p>Of course, the results must be taken with flavor enhanceners. Beyond
+the lack of policing, the sample size is still modest and the sampling
+process was based on our professional and social networks, which is not
+necessarily up to standards in sociological research. So, just to be
+clear, we are aware that our poll, its results, and the analysis thereof
+are pseudo-scientific at best, and could easily be dismissed as
+numerology. Hence, we do not expect anyone to change their ways based on
+our findings nor anything we write below.</p>
+<p>Now, having that out of the way, let’s go!</p>
+<p>PS: For any questions, comments, and / or encouragement for more
+polls, feel free to reach out, we’re looking forward to hearing from
+you!</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h2 id="ai-disclosure-human"><span class="secnum">3</span> AI disclosure
+(Human)</h2>
+<p>The poll was designed by humans. The statistical analysis was done by
+Claude, which we trusted blindly (because reasons, see appendix C for a
+more elaborate discussion). The post was written by humans or Claude as
+labeled in the section headings.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h2 id="set-up-claude"><span class="secnum">4</span> Set-up
+(Claude)</h2>
+<h3 id="the-questionnaire"><span class="secnum">4.1</span> The
+questionnaire</h3>
+<p>The poll was an anonymous Google Form with three blocks of questions.
+Every block ended with an open text box, so people could tell us what
+they thought of the options, of the question, or of us. We analyse the
+112 responses collected with the final version of the form.</p>
+<p><strong>Definitions.</strong> Two multi-select questions: <em>What
+does strong simulation mean to you?</em> and <em>What does weak
+simulation mean to you?</em> Both offered the same options, and people
+could tick as many as they liked or write in their own. Throughout this
+post we use the short labels in bold:</p>
+<ul>
+<li><strong>Sample</strong>: To sample from computational basis
+measurements.</li>
+<li><strong>P(x)×</strong>: To estimate the probability of computational
+basis measurement outcomes to multiplicative precision: <span
+class="math inline">\(P(x) = |\langle x|\psi\rangle|^2\)</span>.</li>
+<li><strong>P(x)+marg×</strong>: To estimate the probability <span
+class="math inline">\(P(x)\)</span> of computational basis measurement
+outcomes and all their marginals to multiplicative precision.</li>
+<li><strong>Amp×</strong>: To estimate the amplitudes of <span
+class="math inline">\(|\psi\rangle\)</span> in the computational basis
+to multiplicative precision: <span class="math inline">\(\langle
+x|\psi\rangle\)</span>.</li>
+<li><strong>EV×</strong>: To estimate the expectation values of diagonal
+observables in the computational basis to multiplicative precision.</li>
+<li><strong>EV+</strong>: To estimate the expectation values of diagonal
+observables in the computational basis to additive precision.</li>
+<li><strong>IDK</strong>: I don’t know.</li>
+<li><strong>Other</strong>: a write-in.</li>
+</ul>
+<p><strong>Implications.</strong> Four questions, each answered
+<em>Yes</em>, <em>No</em> or <em>I don’t know</em>:</p>
+<ul>
+<li>Does efficient strong simulation imply efficient weak
+simulation?</li>
+<li>Does efficient weak simulation imply efficient strong
+simulation?</li>
+<li>Is a quantum computer a weak simulator of itself?</li>
+<li>Is a quantum computer a strong simulator of itself?</li>
+</ul>
+<p><strong>Background.</strong> Three multi-select questions, each with
+a write-in option: the fields people identify with, the publication
+venues they identify with, and their degree of experience. The
+experience question mixes career stage (PhD student, postdoc, permanent
+position for up to or more than 5 years) with experience of simulation
+(for example “I have classically simulated quantum systems with &gt;50
+particles / qubits / modes” or “I have not worked on simulation
+directly”).</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="how-to-read-the-numbers"><span class="secnum">4.2</span> How to
+read the numbers</h3>
+<p>Percentages for the definition questions are shares of the 112
+respondents who ticked an option. People could tick several options, so
+they do not add up to 100%. With 112 people, every share is uncertain by
+roughly ±9 percentage points, and the error bars in the figures show
+this range. A handful of predictions were written down <em>before</em>
+we looked at the data (Appendix B); everything else is exploratory, and
+we say so when a pattern could just be chance. Appendix A explains how
+each number was computed, and Appendix B has the data we left out of the
+main text.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="what-kind-of-statements-we-make"><span class="secnum">4.3</span>
+What kind of statements we make</h3>
+<p>We make three kinds of statements, and only these three:</p>
+<ol type="1">
+<li><strong>Descriptive:</strong> “<em>x</em>% of the people who
+answered our poll tick <em>y</em>.” These describe our sample, which is
+drawn from our own networks, not “the field”.</li>
+<li><strong>Associations:</strong> “people who tick <em>y</em> are more
+likely to say <em>z</em>.” These are correlations within the sample.
+They say nothing about causes, or about any single person.</li>
+<li><strong>Structure:</strong> “the answers fall into two groups.” The
+groups are a summary of the data, not a fact of nature, and we report
+how sharp they are.</li>
+</ol>
+<p>We make no statements about which definition is <em>right</em>. That
+is a matter of <em>ought</em>, and this poll was about <em>is</em>.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h2 id="results-claude"><span class="secnum">5</span> Results
+(Claude)</h2>
+<h3 id="what-people-tick"><span class="secnum">5.1</span> What people
+tick</h3>
+<figure>
+<img src="figures/fig01_definitions.png" width="696"
+alt="Share of respondents ticking each option, for strong (blue) and weak (orange) simulation. The error bars show the range of plausible values (95% interval)." />
+<figcaption aria-hidden="true">Share of respondents ticking each option,
+for strong (blue) and weak (orange) simulation. The error bars show the
+range of plausible values (95% interval).</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Strong: n (%) [95% CI]</th>
+<th>Weak: n (%) [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample</td>
+<td>21 (19%) [13–27]</td>
+<td><strong>74 (66%)</strong> [57–74]</td>
+</tr>
+<tr>
+<td>P(x)×</td>
+<td><strong>38 (34%)</strong> [26–43]</td>
+<td>12 (11%) [6–18]</td>
+</tr>
+<tr>
+<td>P(x)+marg×</td>
+<td><strong>35 (31%)</strong> [23–40]</td>
+<td>5 (4%) [2–10]</td>
+</tr>
+<tr>
+<td>Amp×</td>
+<td><strong>36 (32%)</strong> [24–41]</td>
+<td>3 (3%) [1–8]</td>
+</tr>
+<tr>
+<td>EV×</td>
+<td>15 (13%) [8–21]</td>
+<td>15 (13%) [8–21]</td>
+</tr>
+<tr>
+<td>EV+</td>
+<td>6 (5%) [2–11]</td>
+<td>24 (21%) [15–30]</td>
+</tr>
+<tr>
+<td>IDK</td>
+<td>11 (10%) [6–17]</td>
+<td>13 (12%) [7–19]</td>
+</tr>
+<tr>
+<td>Other (write-in)</td>
+<td>8 (7%) [4–13]</td>
+<td>3 (3%) [1–8]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Weak simulation has a clear majority meaning:</strong> two
+thirds of respondents call sampling from computational-basis
+measurements weak simulation. The runner-up, estimating expectation
+values to additive precision, is far behind at 21%.</p>
+<p><strong>Strong simulation has no majority meaning.</strong> Three
+options are tied at about a third each: a single outcome probability,
+the probability with all its marginals, and the amplitude, all to
+multiplicative precision. Their error bars overlap almost completely, so
+the poll cannot tell them apart. Taken together, 76% of respondents tick
+at least one multiplicative-precision task for strong simulation.</p>
+<p>Most people tick a single option: 57% for strong and 71% for weak.
+About one in ten ticks only “I don’t know”.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="most-common-exact-answer-sets"><span class="secnum">5.2</span>
+Most common exact answer sets</h3>
+<p>The tallies above count options. The more telling question is which
+<em>combination</em> of options each person ticks.</p>
+<figure>
+<img src="figures/fig02_upset_strong.png" width="696"
+alt="The ten most common exact answer sets for strong simulation. Each column is one combination (dots below), and the bar shows how many people ticked exactly that combination." />
+<figcaption aria-hidden="true">The ten most common exact answer sets for
+strong simulation. Each column is one combination (dots below), and the
+bar shows how many people ticked exactly that combination.</figcaption>
+</figure>
+<figure>
+<img src="figures/fig03_upset_weak.png" width="696"
+alt="The same for weak simulation." />
+<figcaption aria-hidden="true">The same for weak
+simulation.</figcaption>
+</figure>
+<p>For weak simulation, “Sample” and nothing else is the single most
+common answer, given by 59 people (53%). For strong simulation, the most
+common answer is “Amp×” alone, given by only 18 people (16%). It is
+followed by “P(x)+marg×” alone (15), “P(x)×” alone (12) and “Sample”
+alone (12). The 112 respondents gave 28 different answer sets for strong
+simulation and 22 for weak.</p>
+<p>One number sums this up. Pick two respondents at random and measure
+how much their answers overlap, on a scale from 0 (no option in common)
+to 1 (exactly the same options). On average the overlap is 0.39 for weak
+simulation and only 0.18 for strong simulation: people agree about twice
+as much on what <em>weak</em> means.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="schools-of-thought-clustering-the-definition-profiles"><span
+class="secnum">5.3</span> Schools of thought: clustering the definition
+profiles</h3>
+<p>We let an algorithm sort the respondents into groups of people who
+ticked similar definitions, without telling it anything about the
+schools. We left out the 8 people who answered only “I don’t know” or
+wrote in their own answer, which leaves 104. The best split is into two
+groups, and they correspond neatly to the two schools of thought from
+the Motivation.</p>
+<figure>
+<img src="figures/fig06_cluster_profiles.png" width="642"
+alt="Definition profiles of the two schools: the percentage of each school ticking each option. The last column is everyone who was clustered." />
+<figcaption aria-hidden="true">Definition profiles of the two schools:
+the percentage of each school ticking each option. The last column is
+everyone who was clustered.</figcaption>
+</figure>
+<ul>
+<li><strong>The sampling-is-weak school (80 people, 77%).</strong> Weak
+simulation is sampling (90%). Strong simulation is computing a number to
+multiplicative precision: P(x)× 45%, P(x)+marg× 41%, Amp× 34%. Only 5%
+call sampling strong.</li>
+<li><strong>The sampling-is-strong school (24 people, 23%).</strong>
+Strong simulation is sampling (71%). Weak simulation is estimating
+something: EV+ 54%, EV× 38%, P(x)× 38%. Only 8% call sampling weak.</li>
+</ul>
+<p>Amplitudes are popular for strong simulation in both schools (34% and
+38%). So the schools do not disagree about whether amplitudes are hard.
+They disagree about whether <em>sampling</em> is the easy task or the
+hard one.</p>
+<p><strong>Why two schools, and not more?</strong> Splitting the
+respondents into three or four groups does not make the groups any
+cleaner. It only peels off two small groups of 6 and 8 people, too few
+to say anything about, and leaves the two schools otherwise intact. The
+two schools are real but not sharply separated: some people sit in
+between. Appendix B has the details.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="implications"><span class="secnum">5.4</span> Implications</h3>
+<p>We focus on the two implication questions where the schools part ways
+most clearly: whether strong implies weak simulation, and whether a
+quantum computer is a strong simulator of itself. (For the record: 85%
+say weak does <em>not</em> imply strong, and 73% say a quantum computer
+<em>is</em> a weak simulator of itself.)</p>
+<figure>
+<img src="figures/fig07_implications.png" width="696"
+alt="Answers to two of the implication questions, for all respondents and within each school." />
+<figcaption aria-hidden="true">Answers to two of the implication
+questions, for all respondents and within each school.</figcaption>
+</figure>
+<p><strong>Does efficient strong simulation imply efficient weak
+simulation?</strong> Two thirds of all respondents say yes (66%). The
+majority holds in both schools, at 68% in the sampling-is-weak school
+and 83% in the sampling-is-strong school, but each school can reach it
+from its own definitions. In the sampling-is-weak school, the standard
+argument needs <em>marginals</em>: if you can compute all marginal
+probabilities, you can sample bit by bit via the chain rule [Terhal
+&amp; DiVincenzo 2004; Pashayan, Bartlett &amp; Gross 2020]. In the
+sampling-is-strong school, if you can sample, you can estimate
+expectation values to additive precision by averaging.</p>
+<p><strong>Is a quantum computer a strong simulator of itself?</strong>
+This is where the schools disagree most. In the sampling-is-weak school,
+76% say no: a quantum computer samples its own output distribution, but
+cannot in general estimate its output probabilities to multiplicative
+precision. In the sampling-is-strong school, 71% say yes: a quantum
+computer samples, and sampling is what they call strong.</p>
+<p><strong>Do people follow their own definitions?</strong> Mostly, yes.
+Before looking at the data, we wrote down four predictions of the form
+“people who define strong simulation as <em>y</em> should answer
+<em>z</em>”. Three of them hold clearly (Appendix B). The exception is
+instructive: people whose strong simulation is a single probability or
+amplitude <em>without</em> marginals still say “strong ⇒ weak” 67% of
+the time, although the chain-rule argument is not available to them. Two
+respondents pointed this out in the comments. For many people, “strong
+implies weak” seems to be a known fact rather than something they derive
+from their own definition.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="who-answered"><span class="secnum">5.5</span> Who answered</h3>
+<p>All 112 respondents work in or around quantum information: 78% name
+Quantum Computing or Quantum Information Theory as one of their fields.
+Most are theorists; only 12 identify with experimental physics or
+photonics. The sample also leans young: PhD students and postdocs
+outnumber people in permanent positions by more than two to one.
+Appendix B has the full breakdown of fields, venues, career stages and
+experience.</p>
+<p>The fields question offered 18 options plus a write-in, and most
+people ticked two to four. To compare like with like, we grouped the
+fields into six <strong>communities</strong>. A person belongs to every
+community of any field they ticked, so the communities overlap.</p>
+<ul>
+<li><strong>Quantum algorithms &amp; learning</strong> (45 people):
+Quantum Algorithms, Quantum Learning Theory.</li>
+<li><strong>TCS &amp; complexity</strong> (34): Theoretical Computer
+Science, Computer Science, Complexity Theory.</li>
+<li><strong>Theoretical physics</strong> (55): Theoretical Physics.</li>
+<li><strong>Many-body &amp; condensed matter</strong> (34): Many-body
+Quantum Physics, Condensed-matter Physics, Statistical Mechanics, Solid
+State Physics.</li>
+<li><strong>Maths &amp; numerics</strong> (30): Applied and Pure
+Mathematics, Numerical Methods, High Performance Computing.</li>
+<li><strong>Experiment &amp; photonics</strong> (12): Photonics,
+Experimental Physics.</li>
+</ul>
+<p>Four write-ins were also assigned: quantum machine learning,
+mathematical physics, quantum foundations and physical chemistry. We
+left out Quantum Computing and Quantum Information Theory, because
+almost everybody ticks one of the two.</p>
+<figure>
+<img src="figures/fig12_communities.png" width="696"
+alt="Size of each community. A person can belong to several." />
+<figcaption aria-hidden="true">Size of each community. A person can
+belong to several.</figcaption>
+</figure>
+<p>We also sorted people into four <strong>career × expertise</strong>
+groups. <em>Junior</em> means PhD student or postdoc, and
+<em>senior</em> means holding a permanent position. <em>Expert</em>
+means having done hands-on or definitional work on simulation:
+“simulation” in a paper title, simulating more than 50 qubits, being on
+a simulation grant, having published explicit definitions, or having
+thought deeply about the semantics of strong and weak simulation. Twenty
+people did not state their career stage.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="do-the-schools-differ-by-background"><span
+class="secnum">5.6</span> Do the schools differ by background?</h3>
+<figure>
+<img src="figures/fig14_clusters_by_category.png" width="696"
+alt="Share of each group’s clustered members that belong to the sampling-is-strong school, with 95% intervals. The dashed line is the share among everyone clustered (23%)." />
+<figcaption aria-hidden="true">Share of each group’s clustered members
+that belong to the sampling-is-strong school, with 95% intervals. The
+dashed line is the share among everyone clustered (23%).</figcaption>
+</figure>
+<p>Because we compare many groups at once, a few differences will look
+striking by pure chance. Below, a difference “stands” only if it is
+still too large to be chance after accounting for all the comparisons we
+made (Appendix A explains how).</p>
+<p><strong>Communities: no difference.</strong> Every community sends
+between 18% and 28% of its members to the sampling-is-strong school,
+close to the overall 23%. These differences are well within what chance
+alone produces. In particular, the sampling-is-strong school is
+<em>not</em> a “CS thing” or a “physics thing”.</p>
+<p><strong>Career and expertise: a gradient, but a weak one.</strong>
+The sampling-is-strong school is most common among junior non-experts
+(35%, 9 of 26) and least common among senior experts (6%, 1 of 18). With
+groups this small, neither difference stands.</p>
+<p><strong>Definitions: one clear difference.</strong> Of the 29 people
+who have published explicit definitions of simulation or thought deeply
+about the semantics, exactly one is in the sampling-is-strong school
+(3%), against 31% of everybody else. This is the only background
+difference that stands.</p>
+<p><strong>No hidden combinations.</strong> Finally, we checked whether
+some combination of traits, rather than a single one, goes with the
+school: the four career × expertise groups together, the four career
+stages, physics / CS / both / neither, and the number of communities a
+person belongs to. None of these shows a difference beyond what chance
+produces. With 104 clustered people, we can rule out strong effects but
+not subtle ones.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="open-text"><span class="secnum">5.7</span> Open text</h3>
+<p>34 respondents (30%) left at least one comment, and 10 wrote in a
+definition of their own. We read all of them and sorted them into
+themes. A comment can carry more than one theme.</p>
+<ul>
+<li><strong>Precision and approximation conventions matter</strong> (8
+respondents): <em>“any notion of approximation is an additional
+qualifier that should be explicit”</em>; <em>“I find it odd that the
+sampling doesn’t also allow for different degrees of
+precision”</em>.</li>
+<li><strong>Other meanings of “strong/weak” or “simulation”</strong>
+(7): strong/weak <em>measurements</em>, simulation on quantum hardware,
+analogue simulation, <em>“the difference between ‘simulation’ and
+‘emulation’”</em>.</li>
+<li><strong>Strong ⇒ weak needs marginals</strong> (5): <em>“Technically
+strong =&gt; weak only if you use the definition with the
+marginals”</em>; <em>“as soon as you have the marginals, you can sample
+everything”</em>.</li>
+<li><strong>Points to a source</strong> (4): Jozsa’s lecture notes, Van
+den Nest / Jozsa, Pashayan–Bartlett–Gross, a ZX-calculus course, an
+untraced Kitaev paper.</li>
+<li><strong>Criticises the terminology or the question</strong> (4):
+<em>“It’s demanding more from the classical side than what the actual
+quantum computer can do.”</em>; <em>“seems like an ill posed
+question”</em>.</li>
+<li><strong>Unfamiliar with the terminology</strong> (4): <em>“In my
+whole career I’ve never used this terminology.”</em>; <em>“I tend to
+just spell out what I mean instead.”</em></li>
+<li><strong>Depends on hardware quality</strong> (2): <em>“It depends
+how good your quantum computer is”</em>.</li>
+<li><strong>Off-topic, humour or no content</strong> (13): not
+quoted.</li>
+</ul>
+<p>Three things stand out:</p>
+<ol type="1">
+<li>The respondents who explain their reasoning mostly endorse the
+<strong>sampling vs. (marginal) probabilities</strong> distinction. They
+explicitly note that strong ⇒ weak depends on including marginals.</li>
+<li><strong>Precision</strong> comes up repeatedly as an under-specified
+part of every definition. This includes multiplicative vs additive
+error, exact vs approximate, and the error in total variation distance
+for sampling.</li>
+<li>A visible minority, including people who classically simulate
+quantum systems every day, has <strong>never met the
+terminology</strong> or uses “strong/weak” for something else. This fits
+the 10–12% “I don’t know” rate.</li>
+</ol>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="limitations"><span class="secnum">5.8</span> Limitations</h3>
+<ul>
+<li><strong>Who answered.</strong> The respondents found the poll
+through our professional and social networks and chose to answer. The
+sample leans towards quantum-information theory and early-career
+researchers, and should not be read as representative of the field.</li>
+<li><strong>How many answered.</strong> With 112 people, every share
+carries roughly ±9 percentage points of uncertainty, and comparisons
+between subgroups can only detect large differences. “No difference” in
+this post means “no evidence of a large difference”.</li>
+<li><strong>The options frame the answers.</strong> People could only
+tick what we offered. Readings we did not list, such as exact
+computation, measurements in other bases, or probabilities to additive
+precision, only show up through write-ins.</li>
+<li><strong>Our groupings are our choices.</strong> The communities, the
+junior/senior split and the definition of “expert” are coarse,
+self-reported, and could reasonably be drawn differently. The code makes
+it easy to try other choices.</li>
+<li><strong>The schools are soft.</strong> The two-school structure is
+real but moderate, and some respondents sit between the two
+schools.</li>
+<li><strong>Many comparisons.</strong> Apart from a few predictions
+written down in advance, the subgroup and background analyses are
+exploratory. We account for the number of comparisons, but they remain
+hints rather than findings.</li>
+<li><strong>One coder.</strong> The free-text themes were assigned by a
+single coder.</li>
+<li><strong>No policing.</strong> The poll was anonymous and unverified.
+We have no way to detect careless or repeated answers, though the
+answers are largely self-consistent.</li>
+</ul>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h2 id="discussion-human"><span class="secnum">6</span> Discussion
+(Human)</h2>
+<p>Hello again, it’s us, the humans! The write-up by Claude is quite
+good, <em>huh</em>?</p>
+<p>Let’s get down to business: what can we say about our initial goals
+based on the answers and Claude’s analysis? We managed to answer our
+first motivating question: there seem to be indeed mostly two schools of
+thought. Also, these schools of thought are well-aligned with the
+choices each of us made before we started the poll: Tommaso and Jose are
+well-represented in sampling-is-weak, and Elies is well-represented in
+sampling-is-strong. Finally, and potentially a bit surprisingly, the
+second question: there is no evidence that the schools of thought
+correlate with people’s background. We should say again that our sample
+size is definitely too small to draw any meaningful conclusion here.</p>
+<p>To highlight one bite-sized piece of the results, the first row of
+the first figure already paints a suggestive picture:</p>
+<ul>
+<li>65% of the people say sampling is weak simulation.</li>
+<li>19% of the people say sampling is strong simulation.</li>
+<li>16% of the people do not pick sampling at all.</li>
+</ul>
+<p>In oversimplified terms, this shows that the clear majority is
+sampling-is-weak AND that the minority of sampling-is-strong is
+comparable in size to “random noise” (no offense). Based on this fact
+alone, one may think that the smaller school of thought is not really
+there, but this is where the clustering analysis comes in to save the
+day. Sure, the total number of people captured by the minority
+sampling-is-strong is comparable to the number of people who don’t
+choose sampling at all, but the other questions reveal that the
+sampling-is-strong minority still fits nicely into one well-defined
+cluster.</p>
+<p>Since the results largely speak for themselves otherwise, and since
+this post is already long enough, we would like to close with a brief
+individual meditation from each of us.</p>
+<p><em>Jose</em>: I would like to use my space here to reflect on what
+this whole process has taught me about how we ended up here. First, I
+genuinely understand the concerns of the sampling-is-strong community
+(whose very existence we previously questioned). Unlike the majority,
+they cannot live comfortably with a terminology under which a quantum
+computer fails to simulate itself, or where “strong” simulation does not
+automatically imply “weak” simulation. Even though our sampling-is-weak
+convention has both history and a clear majority behind it, having two
+groups use the exact same terms in contradictory ways is simply not
+ideal for the field. (Even if one of them is barely distinguishable from
+random noise only after statistical inference.)</p>
+<p>One thing I have found myself thinking throughout this process is
+that perhaps we could have avoided this situation with a rather minor
+terminological adjustment at some point along the way. Something like
+replacing <em>strong-simulation</em> with
+<strong>strong-characterization</strong>, while keeping
+<strong>weak-simulation</strong> as it is. The hyphens are intentional
+–indeed, one could simply say <em>characterization</em> and
+<em>simulation</em>, while keeping the strong- and weak- prefixes
+attached for historical continuity. This would have kept the terminology
+very close to what most people already use, while resolving both
+conceptual tensions at once: nobody expects “characterization” to
+automatically imply “simulation”, and it feels completely natural that a
+quantum computer simulates itself without necessarily “characterizing”
+itself.</p>
+<p>I am not bringing this up necessarily as a proposal for anyone to
+change what they are doing now. Rather, it is just an example of how a
+small choice, made at the right moment, might sometimes accommodate two
+perfectly valid perspectives without requiring either side to give up
+much, in my opinion. And perhaps that is the most interesting lesson I
+take from this whole discussion. :)</p>
+<p><em>Elies:</em> I am happy that Tommaso and Jose now must accept that
+sampling-is-strong is a real school of thought. Before the poll, they
+looked me straight in the eye, and said something equivalent to “no,
+Elies, people like you do <em>not</em> exist”. Existential crisis
+averted! Just to properly delineate the hill on which I may die: I want
+my choice of words to be such that “object Y” counts as a valid
+“quality-X simulator of Y”, for any quality X and object Y. To be
+concrete: I will reject any choice under which a quantum computer is not
+a strong simulator of itself. Beyond this, <em>of course</em> strong
+simulation <em>ought to</em> imply weak simulation, but I think I care
+less about this than about the previous point. Also, the results
+identify a single (self-declared) “expert” in the sampling-is-strong
+school. Yeah, that was me! What are you gonna do, <em>sue me?</em></p>
+<p><em>Tommaso:</em> To my satisfaction, the poll confirms my
+expectation that the bulk of experienced users of the strong/weak
+simulation terminology adopts the textbook/historical convention of
+sampling-is-weak. To my surprise, the poll also seems to detect the
+mildly statistically significant presence of a sampling-is-strong school
+of thought. While I must now admit its existence, it is also clear from
+the data that the sampling-is-strong school still has a lot of work to
+do to establish itself as a coherent, cohesive and experienced
+community. I wish them best of luck with that.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h2 id="appendix-a-how-we-computed-the-numbers-claude">Appendix A: How
+we computed the numbers (Claude)</h2>
+<p>The data are small (112 people), the answers are ticks or
+Yes/No/I-don’t-know, and the respondents chose themselves. We picked
+methods that are honest under those conditions. All code is public, and
+every number in this post can be regenerated with one command.
+<!-- TODO (authors): add the link to the code repository here. --></p>
+<ul>
+<li><strong>Error bars.</strong> <em>Each percentage comes with a range
+of plausible values.</em> We compute it as a 95% <em>Wilson score
+interval</em> [Wilson 1927]. Unlike the usual “±2 standard errors”, it
+behaves well for small samples and for shares close to 0% or 100%
+[Brown, Cai &amp; DasGupta 2001].</li>
+<li><strong>Agreement.</strong> <em>How much do two random respondents’
+answers overlap?</em> For each definition question we take every pair of
+respondents and compute the <em>Jaccard similarity</em> of their answer
+sets: the number of options both ticked divided by the number of options
+either ticked [Jaccard 1912]. The average over all pairs is our
+agreement index: 1 means everybody ticked exactly the same set, 0 means
+no two people share a single tick. Its uncertainty comes from a
+<em>percentile bootstrap</em>: we resample the respondents with
+replacement 5,000 times and recompute the index each time [Efron 1979;
+Efron &amp; Tibshirani 1993].</li>
+<li><strong>Schools of thought.</strong> <em>Sorting people into groups
+with similar answers.</em> We describe each person by the 12 yes/no
+ticks of their strong and weak definitions (“I don’t know” left out) and
+group similar people with <em>agglomerative hierarchical
+clustering</em>: start with every person on their own, and repeatedly
+merge the two most similar groups. The distance is again Jaccard, and
+groups are merged by average linkage [Sokal &amp; Michener 1958]. The
+number of groups is chosen by the <em>mean silhouette</em> [Rousseeuw
+1987], which compares how close each person is to their own group with
+how close they are to the nearest other group (1 = perfectly separated,
+0 = no structure). We only allow solutions whose smallest group has at
+least 5 people.</li>
+<li><strong>Do two yes/no traits go together?</strong> <em>For example:
+does including marginals in strong simulation go with saying that strong
+implies weak?</em> For every such 2×2 table we use <em>Fisher’s exact
+test</em> [Fisher 1922], which stays exact when some cells hold only a
+handful of people. Its <em>p</em>-value is the probability of seeing a
+difference at least this large if the two traits were unrelated. We
+report the effect size as an odds ratio with the Haldane–Anscombe
+correction (add ½ to every cell, so that empty cells do not give
+infinite odds) and a Woolf 95% interval [Haldane 1956; Woolf 1955;
+Agresti 2013].</li>
+<li><strong>Does a grouping with several levels matter?</strong> <em>For
+example, career stage with four levels against school.</em> Here we use
+a χ² test whose <em>p</em>-value comes from 20,000 random shuffles of
+the labels (a <em>permutation test</em>), because the usual χ²
+approximation fails when expected counts are small [Good 2005]. The
+effect size is Cramér’s V, which runs from 0 (no association) to 1
+[Cramér 1946].</li>
+<li><strong>Many tests at once.</strong> <em>If you run enough
+comparisons, some will look striking by chance.</em> When we run a whole
+family of tests, we therefore also report <em>Benjamini–Hochberg
+q-values</em> [Benjamini &amp; Hochberg 1995]. Among the results with
+<em>q</em> &lt; 0.05, we expect at most 5% to be false alarms. In the
+main text, a difference “stands” when <em>q</em> &lt; 0.05.</li>
+<li><strong>Free text.</strong> We read every comment and write-in and
+assigned each one or more themes by hand, a light version of
+<em>thematic analysis</em> [Braun &amp; Clarke 2006]. The codes are
+stored as data next to the code, so anyone can disagree with them.</li>
+</ul>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h2 id="appendix-b-the-full-data-claude">Appendix B: The full data
+(Claude)</h2>
+<h3 id="how-strong-and-weak-answers-combine"><span
+class="secnum">B.1</span> How strong and weak answers combine</h3>
+<figure>
+<img src="figures/fig04_strong_x_weak.png" width="491"
+alt="Number of respondents who ticked a given strong option (row) together with a given weak option (column)." />
+<figcaption aria-hidden="true">Number of respondents who ticked a given
+strong option (row) together with a given weak option
+(column).</figcaption>
+</figure>
+<p>The bright column is weak = Sample. It pairs with each of the three
+“compute a number” readings of strong simulation: P(x)× (34 people),
+P(x)+marg× (33) and Amp× (28). The most common complete pairs are:</p>
+<table>
+<thead>
+<tr>
+<th>Strong answer set</th>
+<th>Weak answer set</th>
+<th>n (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(x)+marg×</td>
+<td>Sample</td>
+<td>13 (12%)</td>
+</tr>
+<tr>
+<td>Amp×</td>
+<td>Sample</td>
+<td>11 (10%)</td>
+</tr>
+<tr>
+<td>P(x)×</td>
+<td>Sample</td>
+<td>10 (9%)</td>
+</tr>
+<tr>
+<td>IDK</td>
+<td>IDK</td>
+<td>8 (7%)</td>
+</tr>
+<tr>
+<td>P(x)× + P(x)+marg×</td>
+<td>Sample</td>
+<td>6 (5%)</td>
+</tr>
+</tbody>
+</table>
+<p>In total, the 112 respondents produce 55 distinct (strong, weak)
+pairs.</p>
+<p>The top row of the heatmap shows a second pattern. People who call
+<em>sampling</em> strong simulation pair it with an estimation task for
+weak simulation: EV+ (11 people), P(x)× (6) or EV× (4). Almost nobody
+uses the same option for both words: 6 people tick an option for both
+strong and weak, and 5 of them tick “Sample” both times.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="agreement-index"><span class="secnum">B.2</span> Agreement
+index</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mean pairwise Jaccard [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strong simulation</td>
+<td>0.18 [0.16–0.22]</td>
+</tr>
+<tr>
+<td>Weak simulation</td>
+<td>0.39 [0.32–0.48]</td>
+</tr>
+<tr>
+<td>Difference (weak − strong)</td>
+<td>+0.21 [0.13–0.29]</td>
+</tr>
+</tbody>
+</table>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="choosing-the-number-of-schools"><span class="secnum">B.3</span>
+Choosing the number of schools</h3>
+<figure>
+<img src="figures/fig05_silhouette.png" width="449"
+alt="Mean silhouette against the number of clusters. The orange dot is the chosen two-cluster solution." />
+<figcaption aria-hidden="true">Mean silhouette against the number of
+clusters. The orange dot is the chosen two-cluster
+solution.</figcaption>
+</figure>
+<p>The mean silhouette is 0.30 for two clusters, 0.29 for three and 0.29
+for four. Beyond four, clusters of 2–3 people appear. A silhouette of
+0.30 means real but soft structure, which is typical of survey data.</p>
+<p>Going to four clusters keeps the sampling-is-weak school (72 people)
+and the sampling-is-strong school (18). It splits off two small groups:
+8 people for whom strong simulation means multiplicative expectation
+values, and 6 who call every estimation task “weak”.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="predictions-written-down-in-advance"><span
+class="secnum">B.4</span> Predictions written down in advance</h3>
+<p>Before looking at the data, we wrote down what each person’s own
+definitions should imply for the two implication questions in the main
+text. Each prediction compares the people who tick a given definition
+(the group) with everybody else (the rest).</p>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 38%" />
+<col style="width: 8%" />
+<col style="width: 7%" />
+<col style="width: 16%" />
+<col style="width: 5%" />
+<col style="width: 5%" />
+</colgroup>
+<thead>
+<tr>
+<th>Prediction</th>
+<th>Definition of strong simulation → expected answer</th>
+<th>% in group</th>
+<th>% in rest</th>
+<th>Odds ratio [95% CI]</th>
+<th><em>p</em></th>
+<th>Holds?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Marginals</strong> (n=35)</td>
+<td>Includes P(x)+marg× → “strong ⇒ weak: Yes”</td>
+<td>83%</td>
+<td>58%</td>
+<td>3.2 [1.2–8.5]</td>
+<td>0.017</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>No marginals</strong> (n=43)</td>
+<td>P(x)× or Amp×, <em>without</em> marginals → “strong ⇒ weak: No”</td>
+<td>30%</td>
+<td>19%</td>
+<td>1.9 [0.8–4.4]</td>
+<td>0.18</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Sampling</strong> (n=21)</td>
+<td>Includes Sample → “QC is a strong self-simulator: Yes”</td>
+<td>62%</td>
+<td>20%</td>
+<td>6.3 [2.3–17]</td>
+<td>0.0003</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Multiplicative</strong> (n=85)</td>
+<td>Any multiplicative-precision task → “QC is a strong self-simulator:
+No”</td>
+<td>68%</td>
+<td>26%</td>
+<td>5.8 [2.2–15]</td>
+<td>0.0002</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>“Holds” means that the group gives the expected answer more often
+than the rest, by a margin too large to be plausibly due to chance
+(<em>p</em> &lt; 0.05). The odds ratio says how much more likely the
+expected answer is in the group than in the rest: 1 means no difference.
+<em>Marginals</em> is the chain-rule argument: if you can compute all
+marginal probabilities, you can sample bit by bit [Terhal &amp;
+DiVincenzo 2004; Pashayan, Bartlett &amp; Gross 2020]. <em>No
+marginals</em> is its converse, and it fails: without marginals, people
+still mostly say “strong ⇒ weak”.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="schools-and-background-full-statistics"><span
+class="secnum">B.5</span> Schools and background: full statistics</h3>
+<p>Community differences: all <em>q</em> = 1. Junior non-experts vs the
+rest: <em>q</em> = 0.43; senior experts vs the rest: <em>q</em> = 0.36.
+Published definitions or thought about semantics vs the rest: <em>p</em>
+= 0.003, <em>q</em> = 0.04.</p>
+<p>For the multi-level groupings (career × expertise, career stage,
+physics / CS / both / neither, number of communities), Cramér’s V lies
+between 0.17 and 0.26 and all <em>q</em> ≥ 0.22. The smallest
+<em>p</em>-value (0.055, for the number of communities) comes from a
+pattern that goes up and then down again, and does not suggest any
+obvious story.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="who-answered-details"><span class="secnum">B.6</span> Who
+answered: details</h3>
+<figure>
+<img src="figures/fig08_fields.png" width="696"
+alt="Fields respondents identify with. Colours show the community each field is assigned to; Quantum Computing and Quantum Information Theory are assigned to none." />
+<figcaption aria-hidden="true">Fields respondents identify with. Colours
+show the community each field is assigned to; Quantum Computing and
+Quantum Information Theory are assigned to none.</figcaption>
+</figure>
+<figure>
+<img src="figures/fig09_venues.png" width="696"
+alt="Publication venues named by at least five respondents." />
+<figcaption aria-hidden="true">Publication venues named by at least five
+respondents.</figcaption>
+</figure>
+<figure>
+<img src="figures/fig10_career_stage.png" width="696"
+alt="Career stage. People could tick more than one stage. Light blue counts as junior and dark blue as senior in the career × expertise groups." />
+<figcaption aria-hidden="true">Career stage. People could tick more than
+one stage. Light blue counts as junior and dark blue as senior in the
+career × expertise groups.</figcaption>
+</figure>
+<figure>
+<img src="figures/fig11_sim_experience.png" width="696"
+alt="Experience with simulation. Ticking any green option makes someone an expert in the career × expertise groups." />
+<figcaption aria-hidden="true">Experience with simulation. Ticking any
+green option makes someone an expert in the career × expertise
+groups.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Career × expertise group</th>
+<th>n (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Junior, non-expert</td>
+<td>30 (27%)</td>
+</tr>
+<tr>
+<td>Junior, expert</td>
+<td>35 (31%)</td>
+</tr>
+<tr>
+<td>Senior, non-expert</td>
+<td>9 (8%)</td>
+</tr>
+<tr>
+<td>Senior, expert</td>
+<td>18 (16%)</td>
+</tr>
+<tr>
+<td>Career stage not stated</td>
+<td>20 (18%)</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="figures/fig13_community_x_career.png" width="696"
+alt="Career stage × simulation expertise within each community. Each column adds up to 100%; the last column is all respondents." />
+<figcaption aria-hidden="true">Career stage × simulation expertise
+within each community. Each column adds up to 100%; the last column is
+all respondents.</figcaption>
+</figure>
+<p>Junior experts dominate the two big physics communities: they make up
+44% of many-body &amp; condensed matter and 40% of theoretical physics.
+TCS &amp; complexity has the largest share of senior people (33%). Among
+the larger communities, quantum algorithms &amp; learning has the
+smallest share of senior experts (9%). Experiment &amp; photonics is too
+small (12 people) to say much about.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h2
+id="appendix-c-philosophical-musings-on-ai-usage-in-this-post-human">Appendix
+C: Philosophical musings on AI usage in this post (Human)</h2>
+<h3 id="long-story-short"><span class="secnum">C.1</span> Long story
+short</h3>
+<p>We are not professional empirical statisticians, so we asked Claude
+Opus 5.5 to perform the analysis for us. We adopted an
+extreme-transparency approach in writing this post: the humans did not
+perform the analysis, the humans did not write the results, and hence
+(this is a logical flaw), the humans did not vet the technical sections
+of this poll. The humans asked the machine to analyze the data and
+produce a report (if you’d like to read the full human-free report, feel
+free to reach out), the humans were reasonably satisfied by the report
+and the explanations, and the humans told the machine which parts of the
+report to port over to this post. Every section title is appended with
+either <code>(Claude)</code> or <code>(Human)</code> to make it very
+clear who wrote what, thus reflecting who did what. To make this point
+entirely true, the humans did not ask the machine to rephrase or rewrite
+anything, the humans only wished for slight re-formatting of the plots
+to be more eye-pleasing.</p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h3 id="long-story-long"><span class="secnum">C.2</span> Long story
+long</h3>
+<p>The fact is that we don’t have the tools or understanding necessary
+to analyze the results properly. As an extreme example, we even
+struggled to extract the poll results into a reasonable format (note to
+self: do not include different questions with the same multiple-choice
+answers on Google forms in the future). We made the executive decision
+that we would trust Claude (and thereby also all the Internet it has
+scrapped, together with the moral problems associated with it) for this.
+To say it otherwise: we do not claim that we fully understand the choice
+of statistical tools, how they work, and how they were implemented. We
+naively trust that they are just correct, or correct enough for our
+otherwise pseudo-scientific endeavour. To say out loud what we would
+like to leave unsaid: given our non-claims, we still decided to post
+this post. Do with that what you may.</p>
+<p>Furthermore: yes, we gave up a beautiful opportunity to learn some
+proper statistics and get some personal value out of this. Yes, we are a
+bit irresponsible for passing on to you, dearest reader, something that
+may not be fully correct. Yes, we are contributing to polluting the
+internet with AI slop. And no, we are not necessarily happy about every
+aspect of every choice. Nevertheless, we judged that we would be doing a
+better service to the community by releasing the current results in the
+current form, in light of what we thought the most likely alternative
+would be. The most likely alternative would have started by leaving the
+non-analyzed answers on an open tab for many months, and the most likely
+follow-up would have involved never getting around to analyzing them due
+to how annoying the first step (wrapping the results into a nice format)
+would have been. Sure, in an ideal world we would have done the work
+ourselves, or maybe we could have identified a fully satisfactory way of
+using the strictly-smallest possible amount of LLM, and everyone would
+be happy, but alas.</p>
+<p>With this extra information, we are not asking for acceptance nor
+forgiveness, we are not claiming that we believe our approach is the
+best nor that everyone should do as we do, we are simply documenting how
+things have gone. One option would be to take this post as an experiment
+by itself, with one possible outcome being “guys, this wasn’t such a
+good idea, maybe don’t do it again”. In any case, we are very interested
+in hearing your thoughts, if any: <em>do you happen to be a professional
+empirical statistician who would like to work for free if we ever make
+another poll?</em></p>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+<h2 id="references-claude">References (Claude)</h2>
+<p><strong>Strong and weak simulation</strong></p>
+<ul>
+<li>B. M. Terhal and D. P. DiVincenzo, <em>Adaptive quantum computation,
+constant depth quantum circuits and Arthur–Merlin games</em>, Quantum
+Inf. Comput. <strong>4</strong>, 134 (2004). <a
+href="https://arxiv.org/abs/quant-ph/0205133">arXiv:quant-ph/0205133</a></li>
+<li>M. Van den Nest, <em>Simulating quantum computers with probabilistic
+methods</em>, Quantum Inf. Comput. <strong>11</strong>, 784 (2011). <a
+href="https://arxiv.org/abs/0911.1624">arXiv:0911.1624</a></li>
+<li>R. Jozsa and M. Van den Nest, <em>Classical simulation complexity of
+extended Clifford circuits</em>, Quantum Inf. Comput.
+<strong>14</strong>, 633 (2014). <a
+href="https://arxiv.org/abs/1305.6190">arXiv:1305.6190</a></li>
+<li>H. Pashayan, S. D. Bartlett and D. Gross, <em>From estimation of
+quantum probabilities to simulation of quantum circuits</em>, Quantum
+<strong>4</strong>, 223 (2020). <a
+href="https://arxiv.org/abs/1712.02806">arXiv:1712.02806</a></li>
+</ul>
+<p><strong>Statistics</strong></p>
+<ul>
+<li>A. Agresti, <em>Categorical Data Analysis</em>, 3rd ed. (Wiley,
+2013).</li>
+<li>Y. Benjamini and Y. Hochberg, <em>Controlling the false discovery
+rate: a practical and powerful approach to multiple testing</em>, J. R.
+Stat. Soc. B <strong>57</strong>, 289 (1995). <a
+href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">doi:10.1111/j.2517-6161.1995.tb02031.x</a></li>
+<li>V. Braun and V. Clarke, <em>Using thematic analysis in
+psychology</em>, Qual. Res. Psychol. <strong>3</strong>, 77 (2006). <a
+href="https://doi.org/10.1191/1478088706qp063oa">doi:10.1191/1478088706qp063oa</a></li>
+<li>L. D. Brown, T. T. Cai and A. DasGupta, <em>Interval estimation for
+a binomial proportion</em>, Stat. Sci. <strong>16</strong>, 101 (2001).
+<a
+href="https://doi.org/10.1214/ss/1009213286">doi:10.1214/ss/1009213286</a></li>
+<li>H. Cramér, <em>Mathematical Methods of Statistics</em> (Princeton
+University Press, 1946).</li>
+<li>B. Efron, <em>Bootstrap methods: another look at the jackknife</em>,
+Ann. Stat. <strong>7</strong>, 1 (1979). <a
+href="https://doi.org/10.1214/aos/1176344552">doi:10.1214/aos/1176344552</a></li>
+<li>B. Efron and R. J. Tibshirani, <em>An Introduction to the
+Bootstrap</em> (Chapman &amp; Hall, 1993).</li>
+<li>R. A. Fisher, <em>On the interpretation of χ² from contingency
+tables, and the calculation of P</em>, J. R. Stat. Soc.
+<strong>85</strong>, 87 (1922). <a
+href="https://doi.org/10.2307/2340521">doi:10.2307/2340521</a></li>
+<li>P. Good, <em>Permutation, Parametric and Bootstrap Tests of
+Hypotheses</em>, 3rd ed. (Springer, 2005).</li>
+<li>J. B. S. Haldane, <em>The estimation and significance of the
+logarithm of a ratio of frequencies</em>, Ann. Hum. Genet.
+<strong>20</strong>, 309 (1956). <a
+href="https://doi.org/10.1111/j.1469-1809.1955.tb01285.x">doi:10.1111/j.1469-1809.1955.tb01285.x</a></li>
+<li>P. Jaccard, <em>The distribution of the flora in the alpine
+zone</em>, New Phytol. <strong>11</strong>, 37 (1912). <a
+href="https://doi.org/10.1111/j.1469-8137.1912.tb05611.x">doi:10.1111/j.1469-8137.1912.tb05611.x</a></li>
+<li>P. J. Rousseeuw, <em>Silhouettes: a graphical aid to the
+interpretation and validation of cluster analysis</em>, J. Comput. Appl.
+Math. <strong>20</strong>, 53 (1987). <a
+href="https://doi.org/10.1016/0377-0427(87)90125-7">doi:10.1016/0377-0427(87)90125-7</a></li>
+<li>R. R. Sokal and C. D. Michener, <em>A statistical method for
+evaluating systematic relationships</em>, Univ. Kansas Sci. Bull.
+<strong>38</strong>, 1409 (1958).</li>
+<li>E. B. Wilson, <em>Probable inference, the law of succession, and
+statistical inference</em>, J. Am. Stat. Assoc. <strong>22</strong>, 209
+(1927). <a
+href="https://doi.org/10.1080/01621459.1927.10502953">doi:10.1080/01621459.1927.10502953</a></li>
+<li>B. Woolf, <em>On estimating the relation between blood group and
+disease</em>, Ann. Hum. Genet. <strong>19</strong>, 251 (1955). <a
+href="https://doi.org/10.1111/j.1469-1809.1955.tb01348.x">doi:10.1111/j.1469-1809.1955.tb01348.x</a></li>
+</ul>
+<div class="back-to-top">
+<a href="#top">↑ back to top</a>
+</div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Contact: emgilfuster [at] gmail [dot] com</p>
+    <p>Last updated: December 2026.</p>
+  </div>
+</footer>
+</body>
+</html>
