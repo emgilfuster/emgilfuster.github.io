@@ -27,12 +27,14 @@ then open http://localhost:8000.
 
 ## Misc entries (write-ups, game pages)
 
-Each entry is its own folder, `misc/<slug>/index.html`, so images and files can sit next to it
-(`misc/<slug>/img/`). The address will be `eliesgilfuster.eu/misc/<slug>/`.
+Each entry is its own top-level folder, `<slug>/index.html`, so images and files can sit next to it
+(`<slug>/img/`). The address will be `eliesgilfuster.eu/<slug>/`, with no `/misc/` in it, the same
+as the games. The Misc page only lists entries, so they keep their address if sections change.
+Pick a slug that does not clash with an existing page or game (`cv`, `talks`, a game's repo name, ...).
 
 - New entry: follow the steps at the top of `_drafts/post-template.html`.
 - Work in progress: keep it in `_drafts/` (unpublished) until it is ready, then move it to
-  `misc/<slug>/index.html`.
+  `<slug>/index.html`.
 - Games stay in their own repositories. With Pages enabled there, a game at
   `github.com/emgilfuster/<repo>` is served at `eliesgilfuster.eu/<repo>/`; link to it from an
   entry. The repository name becomes the public path, so do not rename the repository later.
